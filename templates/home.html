@@ -15,6 +15,8 @@
   </head>
   <body>
 
+    <!--* Head Part  -->
+
     <div class="head">
       <div class="logo">
         <h2>LOGO</h2>
@@ -39,7 +41,11 @@
         </div>
     </div>
 
+
+    <!--* Main Body  -->
+
     <div class="main">
+      <!--! Session Check and Greeting User  -->
       <div class="welcome">
         {% if session.get('username') %}
           <p>Welcome, <strong>{{ session['username'] }}</strong>!</p>
@@ -49,6 +55,9 @@
       </div>
     </div>
     
+
+    <!--! Dynamic Sidebar  -->
+    <div class="sidebar-parent">
     <div class="sidebar inactive" id="sidebar">
       <ul>
 
@@ -81,7 +90,10 @@
 
       </ul>
     </div>
+    </div>
 
+
+    <!--! Products image -->
     <div id="products">
       <div id="main-offers">
         <h2>Main Offer</h2>

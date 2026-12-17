@@ -50,3 +50,16 @@
 .container .flashed_messages{
     color: red;
 }
+
+#password-element{
+    position: relative;
+}
+.container #eye{
+    position: absolute;
+    top: 23%;
+    width: 10%;
+    color: black;
+    right: 0;
+    /* background-color: transparent;
+    border: none; */
+}

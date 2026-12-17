@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="/static/login.css">
     <title>Login</title>
 </head>
@@ -14,8 +15,11 @@
             <label for="email">Email</label>
             <input type="email" name="email" id="email" required>
             <br><br>
+            <div id="password-element">
             <label for="password">Password</label>
             <input type="password" name="password" id="password" required>
+            <button type="button" id="eye" onclick="show_hide_password()" class="hidden"><i class="fa-solid fa-eye" id="eye-button"></i></button>
+            </div>
             <br><br>
             <p>Don't have an account <a href="{{url_for('auth.register')}}">Register</a></p>
             <button type="submit">Login</button>
@@ -31,5 +35,7 @@
         {% endwith %}
     </div>
     </div>
+
+    <script src="/static/login.js"></script>
 </body>
 </html>

@@ -3,31 +3,40 @@ from database import *
 
 auth_bp = Blueprint('auth',__name__)
 
+
+#! Login Page
 @auth_bp.route('/login')
 def login():
     return render_template('login.html')
 
+
+#! Register Page
 @auth_bp.route('/register')
 def register():
     return render_template('register.html')
 
+
+#! Login Authentication
 @auth_bp.route('/log', methods=["POST"])
 def authentication():
     user_id = request.form['email'].strip()
     password = request.form['password'].strip()
 
+    #todo : Admin Authentication
     if user_id == 'admin@company.com' and password == 'admin123':
+        session['user_id'] = 'admin@company.com'
+        session['username'] = 'Pushp Raj'
         return render_template('admin.html')
 
     connect = get_connection()
     pas = connect.execute("SELECT password, name FROM user WHERE user_id = ?",(user_id,)).fetchone()
     connect.close()
-    username = pas[1]
 
     if pas is None:
         flash("User Not Exists, Please Register!")
         return redirect(url_for('auth.login'))
     else:
+        username = pas[1]
         pas = pas[0]
         if password == pas:
             session['user_id'] = user_id
@@ -38,6 +47,7 @@ def authentication():
             return redirect(url_for('auth.login'))
 
 
+#! Register Authentication
 @auth_bp.route('/reg', methods=["POST"])
 def authentication_reg():
     name = request.form.get('fullname', '').strip()
@@ -60,6 +70,8 @@ def authentication_reg():
         return redirect(url_for('auth.login'))
 
 
+
+#! LogOut
 @auth_bp.route('/logout')
 def logout():
     session.clear()

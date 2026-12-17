@@ -10,6 +10,7 @@
     background-color: #011627;
     padding: 10px 10px;
     color: #fdfffc;
+    flex-wrap: nowrap;
 }
 
 .head .search{
@@ -46,16 +47,22 @@
     font-weight: bold;
 }
 
+.sidebar-parent{
+    display: flex;
+    justify-content: right;
+}
+
 .sidebar{
-    display: block;
+    position: fixed;
     background-color: #011627;
     height: 100vh;
     width: 20%;
-    margin-left: auto;
     padding: 10px 10px;
     color: #fdfffc;
-    transition: 0.7s ease-in;
+    transform: translateX(0);
+    transition: transform 0.7s ease-in-out;
 }
+
 
 .sidebar li{
     margin: 10px 0 10px 0;
@@ -72,16 +79,7 @@
 }
 
 .sidebar.inactive{
-    display: none;
-    transition: 0.7s ease-out;
-}
-
-.product{
-    border: 2px solid black;
-    border-radius: 20px;
-    width: 33%;
-    float: left;
-    min-height: 43vh;
+    transform: translateX(100%);
 }
 
 
