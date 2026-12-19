@@ -4,20 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/static/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <title>Admin Dashboard</title>
 </head>
 <body>
-    <div id="logo">
-        <h2>LOGO</h2>
-
-        <a href="{{url_for('auth.logout')}}">Log Out</a>
-    </div>
-    <div class="main">
+    <aside class="sidebar">
         <div class="heading">
-        <h1>ADMIN DASHBOARD</h1>
+            <h2 style="text-decoration: underline;">LOGO</h1>
+            <span>Admin Dashboard</span>
+            <br>
+            <h3>Hello,</h3>
+            <h1>{{session['username']}}</h1>
         </div>
-        <br><br>
-        <h2>Welcome {{session['username']}}!</h2>
+
+        <div id="menu">
+            <ul>
+                <li><a href="{{url_for('add_item.add_item')}}">Add Item</a></li>
+                <li><a href="#">Order List</a></li>
+                <li><a href="#">Order Detail</a></li>
+                <li><a href="#">Customer</a></li>
+                <li><a href="#">Analytics</a></li>
+                <li><a href="#">Reviews</a></li>
+                <li><a href="#">Customer Detail</a></li>
+                <li><a href="#">Chat</a></li>
+                <li><a href="#">Wallet</a></li>
+            </ul>
+        </div>
+    </aside>
+    
+
+    <div class="main">
+        Main Screen
     </div>
 </body>
 </html>

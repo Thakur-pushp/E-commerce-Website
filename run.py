@@ -1,11 +1,13 @@
 from flask import Flask, render_template
 from app.authentication.auth import *
 from app.admin import admin_bp
+from app.add_item import add_item_bp
 
 app = Flask(__name__)
 app.secret_key = "Gangadhar- hi-Shaktiman-hai"
 app.register_blueprint(auth_bp, url_prefix="/auth")
 app.register_blueprint(admin_bp, url_prefix="/admin")
+app.register_blueprint(add_item_bp, url_prefix="/add_item")
 
 @app.route('/')
 def home():
