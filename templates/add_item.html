@@ -9,18 +9,18 @@
 <body>
     <fieldset>
         <legend>ADD ITEM</legend>
-        <form action="#" method="post">
+        <form action="{{url_for('add_item.add_product')}}" method="post" enctype="multipart/form-data">
             <label>Product Name</label>
-            <input type="text" required>
+            <input type="text" name="name" required>
             <br>
             <label>Description</label>
-            <textarea required  rows="5" cols="40"></textarea>
+            <textarea required  rows="5" cols="40" name="description"></textarea>
             <br>
             <label>Price</label>
-            <input type="number" required>
+            <input type="number" required name="price">
             <br>
             <label>Product Image</label>
-            <input type="file">
+            <input type="file" name="image" accept="image/png,image/jpeg,image/webp">
             <br>
             <button type="submit">Add Item</button>
         </form>

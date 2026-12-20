@@ -1,4 +1,5 @@
 from flask import Flask, render_template
+from database import *
 from app.authentication.auth import *
 from app.admin import admin_bp
 from app.add_item import add_item_bp
@@ -11,7 +12,10 @@ app.register_blueprint(add_item_bp, url_prefix="/add_item")
 
 @app.route('/')
 def home():
-    return render_template('home.html')
+    connect = get_connection()
+    products = connect.execute("SELECT * FROM product").fetchall()
+    connect.close()
+    return render_template('home.html',products=products)
 
 
 if __name__ == "__main__":

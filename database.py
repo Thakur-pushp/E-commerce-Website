@@ -20,4 +20,22 @@ def create_user():
     connect.close()
     print("Table user Created")
 
+def products():
+    connect = get_connection()
+    connect.execute("""
+        CREATE TABLE IF NOT EXISTS product
+        (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            description TEXT NOT NULL,
+            image TEXT NOT NULL,
+            price INTEGER NOT NULL,
+            created_at TIMESTAMP
+        )
+    """)
+    connect.commit()
+    connect.close()
+    print("Product created successfully")
+
 create_user()
+products()

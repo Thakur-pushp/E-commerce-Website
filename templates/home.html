@@ -95,9 +95,17 @@
 
     <!--! Products image -->
     <div id="products">
-      <div id="main-offers">
-        <h2>Main Offer</h2>
-      </div>
+      {% if products %}
+        {% for product in products %}
+          <div class="product-card">
+            <img src="/static/images/{{product['image']}}" alt="{{product['image']}}" width="200px">
+            <h3>{{product['name']}}</h3>
+            <h5>${{product['price']}}</h5>
+            <button class="fa-solid fa-cart-shopping" id="cart_button">Cart</button>
+            <button class="fa-solid fa-bolt" id="buy_button">Buy</button>
+          </div>
+        {% endfor %}
+      {% endif %}
     </div>
     
   <script src="/static/script.js"></script>
