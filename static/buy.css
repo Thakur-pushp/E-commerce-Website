@@ -1,0 +1,76 @@
+:root{
+    --black: #011627;
+    --white: #fdfffc;
+    --green: #2ec4b6;
+    --red: #e71d36;
+    --yellow: #ff9f1c;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body{
+    background-color: var(--white);
+    color: var(--black);
+}
+
+.form{
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.form form{
+    display: flex;
+    flex-direction: column;
+    border: none;
+    padding: 2% 5%;
+    background-color: var(--black);
+    color: var(--white);
+    box-shadow: 10px 10px 60px var(--black);
+    border-radius: 10px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.form input{
+    padding: 10px;
+    margin-bottom: 2%;
+    outline: var(--black);
+}
+
+.form label{
+    margin-top: 10%;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+.payment{
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.modes label{
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    color: var(--black);
+    padding: 1%;
+    text-align: center;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.payment input{
+    display: none;
+}
+
+.payment input:checked + label{
+    background-color: #ff9f1c;
+}

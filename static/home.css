@@ -9,6 +9,7 @@
 *{
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 .head{
@@ -19,6 +20,10 @@
     padding: 10px 10px;
     color: #fdfffc;
     flex-wrap: nowrap;
+    width: 100%;
+    height: 80px;
+    position: fixed;
+    top: 0;
 }
 
 .head .search{
@@ -45,6 +50,7 @@
     font-size: larger;
 }
 
+
 .main .welcome{
     display: flex;
     justify-content: center;
@@ -53,6 +59,9 @@
     color: #fdfffc;
     font-size: 2rem;
     font-weight: bold;
+    width: 100%;
+    height: 60px;
+    margin-top: 80px;
 }
 
 .sidebar-parent{
@@ -93,24 +102,33 @@
 
 #products{
     display: flex;
-    border: 1px solid red;
     margin: 2%;
     height: 100vh;
     flex-wrap: wrap;
+    justify-content: space-evenly;
 }
 
 .product-card{
     display: flex;
     flex-direction: column;
-    border: 1px solid greenyellow;
+    /* border: 1px solid greenyellow; */
+    box-shadow: 10px 10px 60px rgb(155, 155, 155);
     height: max-content;
     align-items: center;
+    padding: 1%;
+    border-radius: 2%;
+}
+
+.product-card:hover{
+    transform: scale(1.2, 1.2);
+    transition: 1s;
 }
 
 .product-card button{
     padding: 5px;
     width: 80%;
     margin: 2px;
+    cursor: pointer;
 }
 
 #cart_button{

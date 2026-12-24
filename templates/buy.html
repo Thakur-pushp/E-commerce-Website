@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/buy.css">
+    <title>Buy Product</title>
+</head>
+<body>
+    <div class="form">
+        <form action="#">
+            <label for="name">Full Name</label>
+            <input type="text" name="fullname" id="name" required>
+
+            <label for="address">Address</label>
+            <textarea name="address" id="address" cols="30" rows="2"></textarea>
+
+            <label for="state">State:</label>
+            <select id="state" name="state" onchange="updateCities()">
+                <option value="">-- Select State --</option>
+            </select>
+
+            <label for="city">City:</label>
+            <select id="city" name="city" disabled>
+                <option value="">-- Select City --</option>
+            </select>
+
+            <label for="mobile">Mobile No.</label>
+            <div class="mobile">
+            <span>+91</span>
+            <input type="tel" name="mobile" id="mobile" pattern="[6-9][0-9]{9}" maxlength="10" required>
+            </div>
+
+            <div class="payment">
+                <label for="payment-mode">Choose Payment Mode: </label>
+                <div class="modes">
+                    <input type="radio" name="payment-mode" id="cash">
+                    <label for="cash">CASH</label>
+
+                    <input type="radio" name="payment-mode" id="card">
+                    <label for="card">CARD</label>
+
+                    <input type="radio" name="payment-mode" id="netbanking">
+                    <label for="netbanking">Net Banking</label>
+
+                    <input type="radio" name="payment-mode" id="upi">
+                    <label for="upi">UPI</label>
+                </div>
+            </div>
+            <button type="submit">Buy Now</button>
+        </form>
+    </div>
+</body>
+<script src="/static/buy.js"></script>
+</html>

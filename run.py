@@ -3,12 +3,16 @@ from database import *
 from app.authentication.auth import *
 from app.admin import admin_bp
 from app.add_item import add_item_bp
+from app.product import product_bp
+from app.buy import buy_bp
 
 app = Flask(__name__)
 app.secret_key = "Gangadhar- hi-Shaktiman-hai"
 app.register_blueprint(auth_bp, url_prefix="/auth")
 app.register_blueprint(admin_bp, url_prefix="/admin")
 app.register_blueprint(add_item_bp, url_prefix="/add_item")
+app.register_blueprint(product_bp, url_prefix="/product_details")
+app.register_blueprint(buy_bp, url_prefix="/buy")
 
 @app.route('/')
 def home():

@@ -35,8 +35,8 @@
             <i class="fa-solid fa-table-cells-large" id="category"></i>
             <i class="fa-regular fa-heart" id="wishlist"></i>
             <i class="fa-solid fa-cart-shopping" id="cart"></i>
-            <i class="fa-regular fa-circle-user"></i>
             <input type="checkbox" id="checkbox">
+            <label for="checkbox"><i class="fa-regular fa-circle-user"></i></label>
           </nav>
         </div>
     </div>
@@ -98,9 +98,9 @@
       {% if products %}
         {% for product in products %}
           <div class="product-card">
-            <img src="/static/images/{{product['image']}}" alt="{{product['image']}}" width="200px">
+            <a href="{{url_for('product.product', product_id = product.id)}}"><img src="/static/images/{{product['image']}}" alt="{{product['image']}}" width="200px"></a>
             <h3>{{product['name']}}</h3>
-            <h5>${{product['price']}}</h5>
+            <h5>₹{{product['price']}}</h5>
             <button class="fa-solid fa-cart-shopping" id="cart_button">Cart</button>
             <button class="fa-solid fa-bolt" id="buy_button">Buy</button>
           </div>

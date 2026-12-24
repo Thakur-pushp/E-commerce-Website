@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/product.css">
+    <title>Product Details</title>
+</head>
+<body>
+    <div class="container">
+        <div id="top">
+            <a class="fa-solid fa-chevron-left" href="{{url_for('home')}}"></a>
+            <h3 id="title">{{name}}</h3>
+        </div>
+        <h5 id="description">{{description}}</h5>
+        <div id="image">
+            <img src="/static/images/{{image}}" alt="">
+        </div>
+        <div id="price">
+            <h4 id="mrp">MRP {{price+discount}}</h4>
+            <div id="offer">
+                <label>Limited time Deal</label>
+                <h2 id="final_price">₹{{price}}</h2>
+            </div>
+        </div>
+        <div class="buttons">
+        <button id="cart-button" class="fa-solid fa-cart-shopping" onclick="add_cart()">CART</button>
+        <button id="buy-button" class="fa-solid fa-bolt" data-url="{{url_for('buy.buy',product_id=product_id)}}" onclick="window.location.href= this.dataset.url;">BUY NOW</button>
+        </div>
+    </div>
+
+    <div class="ratings">
+        <h2>Rate the Product</h2>
+        <div id="stars">
+            <input type="radio" name="radio1" id="radio1">
+            <label for="radio1" class="fa-solid fa-star"></label>
+
+            <input type="radio" name="radio1" id="radio2">
+            <label for="radio2" class="fa-solid fa-star"></label>
+
+            <input type="radio" name="radio1" id="radio3">
+            <label for="radio3" class="fa-solid fa-star"></label>
+
+            <input type="radio" name="radio1" id="radio4">
+            <label for="radio4" class="fa-solid fa-star"></label>
+
+            <input type="radio" name="radio1" id="radio5">
+            <label for="radio5" class="fa-solid fa-star"></label>
+        </div>
+        <textarea placeholder="Tell us about this product..." rows="5" cols="40"></textarea>
+    </div>
+</body>
+<script src="/static/product.js"></script>
+</html>
