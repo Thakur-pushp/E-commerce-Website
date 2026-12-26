@@ -25,7 +25,7 @@
             </div>
         </div>
         <div class="buttons">
-        <button id="cart-button" class="fa-solid fa-cart-shopping" onclick="add_cart()">CART</button>
+        <button id="cart-button" class="fa-solid fa-cart-shopping" data-url="{{url_for('cart.add_cart', product_id=product_id)}}" onclick="add_cart()">CART</button>
         <button id="buy-button" class="fa-solid fa-bolt" data-url="{{url_for('buy.buy',product_id=product_id)}}">BUY NOW</button>
         </div>
     </div>

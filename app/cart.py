@@ -1,5 +1,6 @@
 from flask import Blueprint,session,redirect,url_for,render_template,flash
 from database import *
+import json
 
 cart_bp = Blueprint('cart',__name__)
 
@@ -20,18 +21,37 @@ def add_cart(product_id):
     
     return "",204
 
-@cart_bp.route("/view_cart/<string:user_id>")
-def view_cart(user_id):
-
-    if "user_id" not in session:
+@cart_bp.route("/view_cart", methods=['GET'])
+def view_cart():
+    session_user_id = session.get('user_id')
+    if session_user_id is None:
         flash("Kindly please Login to continue")
         return redirect(url_for("auth.login"))
          
     connect = get_connection()
-    display = connect.execute("SELECT product_id FROM cart WHERE user_id = ?",(user_id,),).fetchall()
-    connect.close()
+    try:
+        display = connect.execute("SELECT product_id FROM cart WHERE user_id = ?",(session_user_id,),).fetchall()
+    finally:
+        connect.close()
 
     items = [dict(i) for i in display]
-    product_ids = set([item['product_id'] for item in items])
+    product_ids = [item['product_id'] for item in items]
 
-    return f'{product_ids}',200
+    connect = get_connection()
+    rows = connect.execute(
+        "SELECT * FROM product WHERE id IN (SELECT value FROM json_each(?))",
+        (json.dumps(product_ids),)
+    ).fetchall()
+
+    return render_template('cart.html', rows=rows)
+
+@cart_bp.route("/remove/<int:product_id>")
+def remove(product_id):
+     user_id = session.get('user_id')
+
+     connect = get_connection()
+     connect.execute("DELETE FROM cart WHERE product_id = ? AND user_id = ?",(product_id, user_id))
+     connect.commit()
+     connect.close()
+
+     return redirect(url_for('cart.view_cart'))

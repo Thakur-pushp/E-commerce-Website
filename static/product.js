@@ -13,3 +13,8 @@ buy.addEventListener('click',()=>{
     const url = buy.dataset.url;
     window.location.href = url;
 })
+
+cart.addEventListener('click',()=>{
+    const url = cart.dataset.url;
+    window.location.href = url;
+})

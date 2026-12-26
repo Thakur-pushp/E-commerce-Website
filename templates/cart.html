@@ -3,9 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/cart.css">
     <title>Cart</title>
 </head>
 <body>
-    {{data}}
+    {% if rows %}
+        {% for row in rows %}
+            <div class="product-card">
+                <img src="/static/images/{{row['image']}}" alt="{{row['image']}}" height="100px">
+                <h3>{{row['name']}}</h3>
+                <h4>₹{{row['price']}}</h4>
+                <button type="button" id="buy_button" class="fa-solid fa-bolt" data-url="{{url_for('buy.buy',product_id=row.id)}}" onclick="window.location.href = dataset.url">Buy Now</button>
+                <button type="button" id="remove_button" class="fa-solid fa-trash-can" data-url="{{url_for('cart.remove', product_id=row.id)}}" onclick="window.location.href = dataset.url">Remove</button>
+            </div>
+        {% endfor %}
+    {% endif %}
 </body>
+<script src="/static/cart.js"></script>
 </html>
