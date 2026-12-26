@@ -135,6 +135,26 @@
     background-color: var(--green);
 }
 
+#cart_button:hover{
+    background-color: var(--black);
+    color: var(--white);
+}
+
+#cart_button:active{
+    transform: scale(0.7,0.7);
+    transition-duration: 0.5s;
+}
+
 #buy_button{
     background-color: var(--yellow);
+}
+
+#buy_button:hover{
+    background-color: var(--black);
+    color: var(--white);
+}
+
+#buy_button:active{
+    transform: scale(0.7,0.7);
+    transition-duration: 0.5s;
 }

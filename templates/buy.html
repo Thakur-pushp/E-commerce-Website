@@ -7,10 +7,35 @@
     <title>Buy Product</title>
 </head>
 <body>
+    <div class="left">
+        <aside>
+            <div class="top">
+                <img src="/static/images/{{image}}" alt="{{image}}">
+            </div>
+            <h3>{{name}}</h3>
+            <div class="quantity">
+                <button onclick="minus()">-</button>
+                <span id="count">1</span>
+                <button onclick="plus()">+</button>
+            </div>
+            <div class="pricing">
+                <h2>₹</h2>
+                <h2 id="price">{{price}}</h2>
+            </div>
+
+            <!-- <table>
+                <tr>
+                    <td>{{name}}</td>
+                    <td>{{price}}</td>
+                </tr>
+            </table> -->
+        </aside>
+    </div>
+
     <div class="form">
         <form action="#">
             <label for="name">Full Name</label>
-            <input type="text" name="fullname" id="name" required>
+            <input type="text" name="fullname" id="name" value="{{username}}" required>
 
             <label for="address">Address</label>
             <textarea name="address" id="address" cols="30" rows="2"></textarea>

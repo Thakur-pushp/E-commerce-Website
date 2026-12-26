@@ -8,6 +8,7 @@ product_bp = Blueprint("product",__name__)
 def product(product_id):
     connect = get_connection()
     details = connect.execute("SELECT * FROM product WHERE id = ?",(product_id,)).fetchall()
+    connect.close()
     for i in details:
         j = dict(i)
 

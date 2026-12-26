@@ -1304,3 +1304,32 @@ stateSelect.addEventListener("change", function () {
         citySelect.disabled = true;
       }
     });
+
+let count = document.getElementById('count');
+let price = document.getElementById('price');
+let original_price = Number(price.innerHTML);
+
+function minus(){
+  let current = +count.textContent
+  if (current>1){
+    current--
+    var final_price = original_price*current
+
+    price.innerHTML = final_price
+    count.innerHTML = current
+  }
+  
+}
+
+function plus(){
+  let current = Number(count.textContent)
+  console.log(original_price)
+
+  current++
+  var final_price = original_price*current
+
+  count.innerHTML=current
+  price.innerHTML = final_price
+
+}
+

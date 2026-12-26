@@ -37,5 +37,20 @@ def products():
     connect.close()
     print("Product created successfully")
 
+def add_cart():
+    connect = get_connection()
+    connect.execute("""
+        CREATE TABLE IF NOT EXISTS cart
+        (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            product_id INTEGER NOT NULL,
+            user_id TEXT NOT NULL
+        )
+    """)
+    connect.commit()
+    connect.close()
+    print("Cart Created")
+
 create_user()
 products()
+add_cart()

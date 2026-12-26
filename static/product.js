@@ -1,4 +1,5 @@
 const cart = document.getElementById('cart-button');
+const buy = document.getElementById('buy-button');
 
 function add_cart(){
     cart.innerHTML = "Added";
@@ -7,3 +8,8 @@ function add_cart(){
     cart.classList.remove("fa-cart-shopping");
     cart.classList.add("fa-circle-check");
 }
+
+buy.addEventListener('click',()=>{
+    const url = buy.dataset.url;
+    window.location.href = url;
+})

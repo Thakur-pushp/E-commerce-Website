@@ -34,7 +34,7 @@
           <nav>
             <i class="fa-solid fa-table-cells-large" id="category"></i>
             <i class="fa-regular fa-heart" id="wishlist"></i>
-            <i class="fa-solid fa-cart-shopping" id="cart"></i>
+            <i class="fa-solid fa-cart-shopping" id="cart" data-url="{{url_for('cart.view_cart', user_id = session['user_id'])}}"></i>
             <input type="checkbox" id="checkbox">
             <label for="checkbox"><i class="fa-regular fa-circle-user"></i></label>
           </nav>
@@ -101,8 +101,8 @@
             <a href="{{url_for('product.product', product_id = product.id)}}"><img src="/static/images/{{product['image']}}" alt="{{product['image']}}" width="200px"></a>
             <h3>{{product['name']}}</h3>
             <h5>₹{{product['price']}}</h5>
-            <button class="fa-solid fa-cart-shopping" id="cart_button">Cart</button>
-            <button class="fa-solid fa-bolt" id="buy_button">Buy</button>
+            <button class="fa-solid fa-cart-shopping" id="cart_button" data-url="{{url_for('cart.add_cart', product_id=product.id)}}" onclick="window.location.href=dataset.url">Cart</button>
+            <button class="fa-solid fa-bolt" id="buy_button" data-url="{{url_for('buy.buy',product_id=product.id)}}" onclick="window.location.href=dataset.url">Buy</button>
           </div>
         {% endfor %}
       {% endif %}

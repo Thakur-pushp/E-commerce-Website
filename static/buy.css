@@ -13,15 +13,21 @@
 }
 
 html,body{
+    display: grid;
+    grid-template-columns: 30vw 70vw;
     background-color: var(--white);
     color: var(--black);
 }
 
+
+
 .form{
     display: flex;
     height: 100vh;
+    width: 100%;
     justify-content: center;
     align-items: center;
+    border: 1px solid greenyellow;
 }
 
 .form form{
@@ -73,4 +79,35 @@ html,body{
 
 .payment input:checked + label{
     background-color: #ff9f1c;
+}
+
+.form button{
+    margin-top: 3%;
+    padding: 10%;
+    background-color: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+.left{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid black;
+    height: 100vh;
+    align-items: center;
+}
+
+.left .top{
+    height: 50%;
+}
+
+.left img{
+    height: 100%;
+}
+
+.pricing{
+    display: flex;
 }
