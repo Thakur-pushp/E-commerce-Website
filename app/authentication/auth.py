@@ -1,4 +1,5 @@
 from flask import Blueprint,render_template,request,redirect,url_for,flash,session
+from werkzeug.security import generate_password_hash, check_password_hash
 from database import *
 import os
 from dotenv import load_dotenv
@@ -40,8 +41,7 @@ def authentication():
         return redirect(url_for('auth.login'))
     else:
         username = pas[1]
-        pas = pas[0]
-        if password == pas:
+        if check_password_hash(pas[0], password):
             session['user_id'] = user_id
             session['username'] = username
             return redirect(url_for('home'))
@@ -57,6 +57,8 @@ def authentication_reg():
     user_id = request.form['email'].strip()
     password = request.form['password'].strip()
 
+    hashed_password = generate_password_hash(password)
+
     connect = get_connection()
     db_name = connect.execute("SELECT name FROM user WHERE user_id = ?",(user_id,)).fetchone()
 
@@ -67,7 +69,7 @@ def authentication_reg():
         connect.execute("""
             INSERT INTO user(user_id, name, password)
             VALUES (?,?,?)
-        """,(user_id,name,password))
+        """,(user_id,name,hashed_password))
         connect.commit()
         connect.close()
         return redirect(url_for('auth.login'))
