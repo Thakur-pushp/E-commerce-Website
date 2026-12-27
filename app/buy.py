@@ -22,4 +22,4 @@ def buy(product_id):
 
     username = session['username']
 
-    return render_template('buy.html', name=name, image=image, price=price, username=username)
+    return render_template('buy.html', name=name, image=image, price=price, username=username, product_id=product_id)

@@ -108,3 +108,8 @@ table{
     width: 100%;
     border-collapse: collapse;
 }
+
+table th,td{
+    padding: 8px 12px;
+    text-align: left;
+}

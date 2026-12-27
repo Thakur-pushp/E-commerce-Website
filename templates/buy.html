@@ -33,7 +33,7 @@
     </div>
 
     <div class="form">
-        <form action="#">
+        <form action="{{url_for('payment.payment', product_id = product_id)}}" method="post">
             <label for="name">Full Name</label>
             <input type="text" name="fullname" id="name" value="{{username}}" required>
 
@@ -59,20 +59,22 @@
             <div class="payment">
                 <label for="payment-mode">Choose Payment Mode: </label>
                 <div class="modes">
-                    <input type="radio" name="payment-mode" id="cash">
+                    <input type="radio" name="payment-mode" id="cash" value="cash">
                     <label for="cash">CASH</label>
 
-                    <input type="radio" name="payment-mode" id="card">
+                    <input type="radio" name="payment-mode" id="card" value="card">
                     <label for="card">CARD</label>
 
-                    <input type="radio" name="payment-mode" id="netbanking">
+                    <input type="radio" name="payment-mode" id="netbanking" value="netbanking">
                     <label for="netbanking">Net Banking</label>
 
-                    <input type="radio" name="payment-mode" id="upi">
+                    <input type="radio" name="payment-mode" id="upi" value="upi">
                     <label for="upi">UPI</label>
+
+                    <input type="number" name="product_id" value="{{product_id}}" readonly required style="display: none;">
                 </div>
             </div>
-            <button type="submit">Buy Now</button>
+            <button type="submit" id="buy_now">Buy Now</button>
         </form>
     </div>
 </body>

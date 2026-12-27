@@ -1277,6 +1277,7 @@ const stateCityData = {
 
 const stateSelect = document.getElementById("state");
 const citySelect = document.getElementById("city");
+const buy_now = document.getElementById('buy_now');
 
 for (let state in stateCityData) {
       let option = document.createElement("option");
@@ -1332,4 +1333,3 @@ function plus(){
   price.innerHTML = final_price
 
 }
-

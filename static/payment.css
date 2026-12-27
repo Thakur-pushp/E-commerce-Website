@@ -1,0 +1,28 @@
+:root{
+    --black: #011627;
+    --white: #fdfffc;
+    --green: #2ec4b6;
+    --red: #e71d36;
+    --yellow: #ff9f1c;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body{
+    background-color: var(--green);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+i{
+    font-size: x-large;
+}

@@ -51,6 +51,23 @@ def add_cart():
     connect.close()
     print("Cart Created")
 
+def payments():
+    connect = get_connection()
+    connect.execute("""
+        CREATE TABLE IF NOT EXISTS payment(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_name TEXT NOT NULL,
+            product_id INTEGER NOT NULL,
+            address TEXT NOT NULL,
+            mobile INTEGER NOT NULL,
+            mode TEXT NOT NULL
+        )
+    """)
+    connect.commit()
+    connect.close()
+    print("Payment created")
+
 create_user()
 products()
 add_cart()
+payments()

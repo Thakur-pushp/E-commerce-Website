@@ -42,6 +42,7 @@ def view_cart():
         "SELECT * FROM product WHERE id IN (SELECT value FROM json_each(?))",
         (json.dumps(product_ids),)
     ).fetchall()
+    connect.close()
 
     return render_template('cart.html', rows=rows)
 

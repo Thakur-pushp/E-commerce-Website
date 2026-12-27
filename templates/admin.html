@@ -38,23 +38,38 @@
         <section class="quick-cards">
             <div class="card">
                 <h3>Total Users</h3>
-                <h4>1,234</h4>
+                <h4>{{user_count}}</h4>
             </div>
             <div class="card">
                 <h3>Orders</h3>
-                <h4>0</h4>
+                <h4>{{order_count}}</h4>
             </div>
             <div class="card">
                 <h3>Revenue</h3>
-                <h4 style="color: #2ec4b6;"> <big>₹20000</big></h4>
+                <h4 style="color: #2ec4b6;"> <big>₹{{total_revenue}}</big></h4>
             </div>
         </section>
 
         <section class="table-wrap">
             <table>
+                <caption>All Orders</caption>
                 <thead>
-                    <th>Customer Name</th><th>Ordered Product</th><th>Payment Status</th><th>Order Staus</th>
+                    <th>Product Id</th><th>Customer Name</th><th>Address</th><th>Mobile No</th><th>Payment mode</th><th>Price</th>
                 </thead>
+                <tbody>
+                    {% if rows %}
+                        {% for row in rows%}
+                        <tr>
+                            <td>{{row['product_id']}}</td>
+                            <td>{{row['user_name']}}</td>
+                            <td>{{row['address']}}</td>
+                            <td>{{row['mobile']}}</td>
+                            <td>{{row['mode']}}</td>
+                            <td>₹{{row['price']}}</td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
             </table>
         </section>
     </div>
