@@ -37,6 +37,14 @@ aside .heading{
     gap: 10px;
 }
 
+/* .heading .logo{
+    height: 100%;
+} */
+
+/* .logo img{
+    height: 100%;
+} */
+
 #menu{
     height: 100vh;
     color: var(--black);

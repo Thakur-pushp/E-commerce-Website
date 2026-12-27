@@ -1,5 +1,8 @@
 from flask import Blueprint,render_template,request,redirect,url_for,flash,session
 from database import *
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 auth_bp = Blueprint('auth',__name__)
 
@@ -23,9 +26,9 @@ def authentication():
     password = request.form['password'].strip()
 
     #todo : Admin Authentication
-    if user_id == 'admin@company.com' and password == 'admin123':
-        session['user_id'] = 'admin@company.com'
-        session['username'] = 'Pushp Raj'
+    if user_id == os.getenv("Admin_id") and password == os.getenv("Admin_password"):
+        session['user_id'] = os.getenv("Admin_id")
+        session['username'] = os.getenv("Admin_username")
         return redirect(url_for('admin.admin'))
 
     connect = get_connection()

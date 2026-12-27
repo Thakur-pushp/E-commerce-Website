@@ -26,6 +26,14 @@
     top: 0;
 }
 
+.head .logo{
+    height: 100%;
+}
+
+.logo img{
+    height: 100%;
+}
+
 .head .search{
     width: 75%;
     background-color: #fdfffc;

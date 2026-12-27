@@ -7,9 +7,12 @@ from app.product import product_bp
 from app.buy import buy_bp
 from app.cart import cart_bp
 from app.payment import payment_bp
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "Gangadhar- hi-Shaktiman-hai"
+app.secret_key = os.getenv("App_Secret_Key")
 app.register_blueprint(auth_bp, url_prefix="/auth")
 app.register_blueprint(admin_bp, url_prefix="/admin")
 app.register_blueprint(add_item_bp, url_prefix="/add_item")
