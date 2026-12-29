@@ -3,7 +3,7 @@ from database import *
 
 buy_bp = Blueprint('buy',__name__)
 
-@buy_bp.route('/ <int:product_id>', methods=['GET', 'POST'])
+@buy_bp.route('/<int:product_id>', methods=['GET', 'POST'])
 def buy(product_id):
     connect = get_connection()
     display = connect.execute("SELECT * FROM product WHERE id = ?",(product_id,)).fetchall()

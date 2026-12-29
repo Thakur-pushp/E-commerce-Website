@@ -113,13 +113,13 @@
     margin: 2%;
     height: 100vh;
     flex-wrap: wrap;
-    justify-content: space-evenly;
+    gap: 10%;
 }
 
 .product-card{
     display: flex;
     flex-direction: column;
-    /* border: 1px solid greenyellow; */
+    margin-left: 10%;
     box-shadow: 10px 10px 60px rgb(155, 155, 155);
     height: max-content;
     align-items: center;

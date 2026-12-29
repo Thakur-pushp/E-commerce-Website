@@ -4,7 +4,7 @@ from database import *
 
 payment_bp = Blueprint('payment', __name__)
 
-@payment_bp.route('/', methods=['POST','GET'])
+@payment_bp.route('/', methods=['POST'])
 def payment():
     name = request.form["fullname"].strip()
     address = request.form.get('address','').strip()

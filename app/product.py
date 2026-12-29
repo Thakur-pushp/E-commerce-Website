@@ -4,7 +4,7 @@ import random
 
 product_bp = Blueprint("product",__name__)
 
-@product_bp.route("/, <int:product_id>", methods=['GET','POST'])
+@product_bp.route("/<int:product_id>")
 def product(product_id):
     connect = get_connection()
     details = connect.execute("SELECT * FROM product WHERE id = ?",(product_id,)).fetchall()

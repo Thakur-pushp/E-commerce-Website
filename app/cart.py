@@ -1,4 +1,4 @@
-from flask import Blueprint,session,redirect,url_for,render_template,flash
+from flask import Blueprint,session,redirect,url_for,render_template,flash, abort
 from database import *
 import json
 
@@ -49,6 +49,9 @@ def view_cart():
 @cart_bp.route("/remove/<int:product_id>")
 def remove(product_id):
      user_id = session.get('user_id')
+
+     if user_id in None:
+          abort(401)
 
      connect = get_connection()
      connect.execute("DELETE FROM cart WHERE product_id = ? AND user_id = ?",(product_id, user_id))
